@@ -1,0 +1,35 @@
+===========================================================
+      RAPORT LABORATOR 6: CAUSAL SELF-ATTENTION
+===========================================================
+
+1. IMPLEMENTARE TEHNICĂ
+-----------------------------------------------------------
+- Arhitectură: Scaled Dot-Product Multi-Head Attention.
+- Mecanism: 8 heads, d_k = 32, d_model = 256.
+- Cauzalitate: Mască triunghiulară inferioară (tril) aplicată 
+  asupra scorurilor de atenție pentru a preveni "causal leak".
+
+2. REZULTATE TIMP DE RULARE (DATE REALE MPS)
+-----------------------------------------------------------
+Configurație: B=4, D=256, n_heads=8
+
+ T (Sequence) | Time (ms)  | Causal Check | Status
+--------------|------------|--------------|----------
+     128      |    1.33    |      ✅       | Success
+     512      |   19.34    |      ✅       | Success
+    1024      |   28.94    |      ✅       | Success
+    2048      |  107.64    |      ✅       | O(T^2) Alert
+
+3. ANALIZĂ ȘI CONCLUZII
+-----------------------------------------------------------
+- Scalare: Se observă clar complexitatea pătratică O(T^2). 
+  Trecerea de la 1024 la 2048 tokens a crescut timpul de 
+  aproximativ 3.7x, confirmând bottleneck-ul teoretic al 
+  mecanismului de atenție.
+- Validare: Testul de cauzalitate a trecut pe toate 
+  dimensiunile, confirmând că implementarea este corectă 
+  pentru modele autoregresive (de tip GPT).
+- Comparativ: Deși este mai lent decât Mamba (Lab 5) la 
+  secvențe lungi, Self-Attention oferă interacțiune densă 
+  între toate tokens din context.
+===========================================================

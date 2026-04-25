@@ -1,0 +1,12 @@
+.venv/
+venv/
+ENV/
+*.csv
+*.dylib
+*.bin
+.DS_Store
+.venv/
+venv/
+*.csv
+*.dylib
+.DS_Store

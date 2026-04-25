@@ -1,0 +1,47 @@
+===========================================================
+      RAPORT LABORATOR 1: MATMUL AS COMPUTATION
+===========================================================
+Student: Andrei
+Hardware: MacBook (8GB RAM, Apple A18Pro)
+Dispozitiv de calcul: MPS (Metal Performance Shaders)
+Data: Aprilie 2026
+
+1. METODOLOGIE ȘI FORMULE DE CALCUL
+-----------------------------------------------------------
+Pentru analiza multiplicării matriciale C = A x B, am utilizat:
+- Calcul teoretic (FLOPs): 2 * M * N * K
+- Amprentă memorie: (M*K + K*N + M*N) * 4 bytes (Float32)
+- Eficiență: GFLOPS/s = (FLOPs / Timp) / 10^9
+
+2. REZULTATE BENCHMARK (SCALARE LUNGIME SECVENȚĂ N)
+-----------------------------------------------------------
+Configurație: M=N (variabil), K=D=768 (fixed hidden dim)
+ 
+ N (Size) | Time (ms) |  GFLOPS/s  | Mem (MB) | Status
+----------|-----------|------------|----------|---------
+     128  |   0.3044  |    496.04  |    3.15  | Success
+     512  |   0.4892  |   1234.63  |    5.51  | Success
+    1024  |   0.8253  |   1463.60  |    8.65  | Success
+    2048  |   1.6933  |   1426.73  |   14.94  | Success
+    4096  |   8.3265  |    580.29  |   27.53  | BottleNck
+    8192  |   6.7259  |   1436.79  |   52.69  | Success
+
+3. INTERPRETAREA REZULTATELOR
+-----------------------------------------------------------
+- Eficiență Hardware: MacBook-ul atinge "sweet spot"-ul de
+  performanță la N=1024, depășind 1.4 TFLOPS.
+- Analiza Anomaliei N=4096: S-a observat o scădere drastică
+  a performanței (580 GFLOPS/s). Aceasta este probabil cauzată
+  de o aliniere ineficientă a memoriei (tiling) 
+  pe arhitectura GPU-ului la această dimensiune specifică.
+- Scalare: Performanța revine la normal la N=8192, ceea ce
+  confirmă că hardware-ul nu a intrat în "thermal throttling"
+  sau RAM swap, cei 8GB fiind suficienți pentru aceste matrici.
+
+4. CONCLUZII
+-----------------------------------------------------------
+Implementarea pe MPS este optimă pentru dimensiuni mari. 
+Pentru antrenarea modelelor viitoare, se recomandă folosirea
+unor lungimi de secvență care să maximizeze gradul de 
+ocupare al GPU-ului (precum 1024 sau 2048).
+===========================================================

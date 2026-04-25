@@ -1,0 +1,32 @@
+===========================================================
+      RAPORT LABORATOR 4: TOKEN MIXING (MIXER & gMLP)
+===========================================================
+Student: Andrei
+Hardware: MacBook (8GB RAM, A18Pro)
+
+1. REZULTATE VERIFICARE
+-----------------------------------------------------------
+- Shape Preservation: PASSED [8, 128, 512] -> [8, 128, 512]
+- Causal Leak Check: PASSED (Max diff in past: 0.00e+00)
+  * Nota: Masca inferioară pe proiectia spațială elimină 
+    complet scurgerea de informație din viitor.
+
+2. ANALIZĂ DE RUNTIME (MPS)
+-----------------------------------------------------------
+Configurație: B=8, D=512, d_ff=2048
+
+ N (Size) | Mixer (ms) |  gMLP (ms) | Observație
+----------|------------|------------|-----------
+     128  |     9.03   |     4.04   | gMLP 2x faster
+     512  |    30.80   |    19.64   | 
+    1024  |    59.96   |    46.07   |
+    2048  |   134.21   |   127.61   | Scaling O(N^2)
+
+3. CONCLUZII
+-----------------------------------------------------------
+gMLP demonstrează o eficiență superioară față de MLP-Mixer 
+pe hardware-ul Apple A18Pro, probabil datorită numărului 
+mai mic de operații de transpunere și a structurii de gating 
+care optimizează fluxul de date. Ambele modele prezintă o 
+creștere pătratică a timpului de calcul în raport cu N.
+===========================================================

@@ -1,0 +1,43 @@
+===========================================================
+      RAPORT LABORATOR 5: MAMBA / STATE SPACE MODELS
+===========================================================
+Student: Andrei
+Data: Aprilie 2026
+
+1. IMPLEMENTARE MAMBA LITE
+-----------------------------------------------------------
+- Arhitectură: Selective State Space Model (SSM).
+- Parametrizare: Delta, B și C sunt funcții de input (x_proj).
+- Stabilitate: S-a utilizat F.softplus pentru parametrul Delta
+  conform recomandărilor din curs.
+- Recurență: Implementată prin scanare secvențială (h_t).
+
+2. ANALIZĂ PERFORMANȚĂ (DATE REALE MPS)
+-----------------------------------------------------------
+Configurație: d_model=256, d_state=16
+
+ N (Sequence) | Time (ms)  | Observație
+-------------|------------|---------------------------
+     128     |   323.73   | Inițializare / Warmup MPS
+     256     |   216.71   | Inițializare / Warmup MPS
+     512     |    49.11   | Steady State (Timp real)
+
+3. INTERPRETAREA REZULTATELOR
+-----------------------------------------------------------
+- Efectul de Warmup: Valorile ridicate pentru N=128 și N=256 
+  se datorează overhead-ului de compilare a shader-elor Metal 
+  și alocării memoriei pe GPU la prima rulare.
+- Eficiență: La N=512, modelul atinge regimul stabil. Mamba 
+  demonstrează un avantaj major față de Transformer prin 
+  menținerea unei stări (h) de dimensiune fixă, eliminând 
+  necesitatea matricii de atenție pătratice.
+- Scalare: Deși implementată în Python (loop-based), logica 
+  permite procesarea secvențelor lungi fără explozia memoriei.
+
+4. CONCLUZII
+-----------------------------------------------------------
+Testul de cauzalitate a confirmat scorul 0.00e+00, dovedind 
+că starea h_t comprimă trecutul fără a accesa jetoanele 
+viitoare. MambaLite este o alternativă eficientă la Attention 
+pentru dispozitive cu memorie limitată (8GB RAM).
+===========================================================

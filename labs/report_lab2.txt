@@ -1,0 +1,39 @@
+===========================================================
+      RAPORT LABORATOR 2: AUTODIFF ENGINE (SCALAR)
+===========================================================
+Student: Andrei
+Hardware: MacBook (8GB RAM,  A18Pro)
+Data: Aprilie 2026
+
+1. OBIECTIV
+-----------------------------------------------------------
+Implementarea unui motor de diferențiere automată (reverse-mode)
+pentru operații scalare și validarea acestuia prin metode numerice.
+
+2. DETALII IMPLEMENTARE
+-----------------------------------------------------------
+- Clasa 'Value': Stochează datele (data) și gradientul (grad).
+- Operații suportate: Adunare (+), Înmulțire (*), tanh.
+- Propagare: Metoda .backward() folosește ordonarea topologică 
+  a grafului pentru a asigura respectarea Chain Rule.
+
+3. REZULTATE GRADIENT CHECK
+-----------------------------------------------------------
+Test efectuat pe funcția: f(a,b,c,d) = (a*b + c) * tanh(d)
+Input-uri testate: a=2.0, b=-3.0, c=10.0, d=0.5
+
+Rezultate obținute:
+- Gradient 'a' (Autodiff): -1.38635147
+- Gradient 'a' (Numeric):  -1.38635147
+- Eroare Relativă:         1.36e-12
+
+
+
+4. CONCLUZII
+-----------------------------------------------------------
+Eroarea relativă de ordinul 10^-12 confirmă faptul că motorul
+de autodiff implementat este corect din punct de vedere matematic.
+Diferența minimă față de metoda numerică provine exclusiv din
+limitările de precizie ale reprezentării "float64". Sistemul este
+pregătit pentru a fi extins la operații cu tensori (matrici).
+===========================================================
